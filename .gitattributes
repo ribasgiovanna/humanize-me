@@ -1,0 +1,2 @@
+plugin/hooks/session-start text eol=lf
+plugin/hooks/run-hook.cmd text eol=lf

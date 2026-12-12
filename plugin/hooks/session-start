@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# SessionStart hook do plugin humanize-me.
+# Injeta o corpo do SKILL.md (sem o frontmatter) como contexto da sessão, para que
+# as regras valham desde a primeira mensagem, sem depender do disparo da Skill.
+# Estrutura inspirada no hook do superpowers (MIT, github.com/obra/superpowers):
+# sem subprocessos nem comandos externos, porque o PATH pode estar vazio no início da sessão.
+
+set -euo pipefail
+
+case "$0" in
+  */*|*\\*) SCRIPT_DIR="${0%[/\\]*}" ;;
+  *) SCRIPT_DIR="." ;;
+esac
+PLUGIN_ROOT="${CLAUDE_PLUGIN_ROOT:-${SCRIPT_DIR}/..}"
+SKILL_DIR="${PLUGIN_ROOT}/skills/humanize-me"
+skill_md="${SKILL_DIR}/SKILL.md"
+
+[ -r "$skill_md" ] || exit 0
+
+conteudo=""
+IFS= read -r -d '' conteudo < "$skill_md" || true
+conteudo="${conteudo//$'\r'/}"
+
+# Remove o frontmatter (do primeiro "---" ao segundo).
+if [[ $conteudo == "---"$'\n'* ]]; then
+  conteudo="${conteudo#---$'\n'}"
+  conteudo="${conteudo#*$'\n'---$'\n'}"
+fi
+while [[ $conteudo == $'\n'* ]]; do conteudo="${conteudo#$'\n'}"; done
+while [[ $conteudo == *$'\n' ]]; do conteudo="${conteudo%$'\n'}"; done
+
+# Escape para JSON. As substituições usam variáveis entre aspas simples porque, no
+# bash 5.2+, barras invertidas no texto de substituição são reinterpretadas.
+shopt -u patsub_replacement 2>/dev/null || true
+barra='\'
+barra2='\\'
+aspas='"'
+aspas_esc='\"'
+nl_esc='\n'
+tab_esc='\t'
+
+escapar() {
+  local v="$1"
+  v="${v//"$barra"/"$barra2"}"
+  v="${v//"$aspas"/"$aspas_esc"}"
+  v="${v//$'\n'/"$nl_esc"}"
+  v="${v//$'\t'/"$tab_esc"}"
+  escapado="$v"
+}
+
+escapar "$conteudo"
+corpo="$escapado"
+escapar "${SKILL_DIR}/references/"
+refs="$escapado"
+
+contexto="As regras da skill humanize-me abaixo valem para toda esta sessão, desde a primeira mensagem. Os arquivos citados em references/ ficam em ${refs} e só devem ser lidos quando a situação descrita ocorrer.${nl_esc}${nl_esc}${corpo}"
+
+trap '' PIPE
+printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$contexto" 2>/dev/null || true
+exit 0
