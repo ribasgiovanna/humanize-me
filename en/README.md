@@ -54,7 +54,7 @@ Paste the compact text (under the free plan's 1,500-character limit) into Settin
 Each has a short walkthrough with the same text: [Gemini](adapters/gemini.md), [Perplexity](adapters/perplexity.md), [Grok](adapters/grok.md), [Codex and terminal agents](adapters/terminal-agents.md).
 
 ### Claude
-Paste the same text into Claude's custom instructions or a Project's instructions. The full Skill package (Claude.ai and Claude Code) is described in the [main README](../README.md).
+For Claude.ai, download [humanize-me.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me.zip) (from the latest release) and upload it in Settings → Skills, then add the line `Use the humanize-me skill in every conversation, from the first message.` to your instructions. You can also paste the compact text into Claude's custom instructions or a Project's instructions. Claude Code setup is in the [main README](../README.md).
 
 ## Results
 

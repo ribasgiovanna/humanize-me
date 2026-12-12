@@ -9,7 +9,7 @@ Conferido em 2026-12-08 na interface do Claude.ai em português.
 
 ## Passo a passo
 
-1. Baixe o pacote [humanize-me.zip](../humanize-me.zip) deste repositório.
+1. Baixe o pacote [humanize-me.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me.zip), anexado à última versão em Releases.
 2. No Claude.ai, abra **Configurações → Recursos** e confirme que a execução de código e criação de arquivos está ativada.
 3. Na seção **Skills**, envie `humanize-me.zip` e ative a Skill.
 4. Em **Configurações → Seu Claude → Instruções**, cole a linha abaixo, exatamente assim:

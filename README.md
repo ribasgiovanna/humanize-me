@@ -44,7 +44,7 @@ A fonte única das regras é [plugin/skills/humanize-me/SKILL.md](plugin/skills/
 ## Instalação
 
 ### Claude.ai
-Baixe [humanize-me.zip](humanize-me.zip), envie em Configurações → Skills e cole em Configurações → Seu Claude → Instruções a linha: `Use a skill humanize-me em todas as conversas, desde a primeira mensagem.` Com essa linha a skill carregou em 26 de 28 conversas. Passo a passo em [adapters/claude-ai.md](adapters/claude-ai.md).
+Baixe o [humanize-me.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me.zip) (da última versão), envie em Configurações → Skills e cole em Configurações → Seu Claude → Instruções a linha: `Use a skill humanize-me em todas as conversas, desde a primeira mensagem.` Com essa linha a skill carregou em 26 de 28 conversas. Passo a passo em [adapters/claude-ai.md](adapters/claude-ai.md).
 
 ### Claude Code
 O plugin está em `plugin/`. Instale pelo marketplace local:
