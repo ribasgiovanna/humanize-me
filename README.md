@@ -82,3 +82,5 @@ Medidos em respostas isoladas do Haiku, contando palavras, perguntas, "ou" dentr
 ## Licença
 
 Apache 2.0. Veja o arquivo [LICENSE](LICENSE).
+
+Copyright 2026 Giovanna Ribas dos Reis.

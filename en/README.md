@@ -74,3 +74,5 @@ Measured on isolated Haiku replies, counting words, questions, "or" inside a que
 ## License
 
 Apache 2.0. See the [LICENSE](../LICENSE) file.
+
+Copyright 2026 Giovanna Ribas dos Reis.
