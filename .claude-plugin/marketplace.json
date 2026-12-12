@@ -1,11 +1,13 @@
 {
   "name": "humanize-me",
-  "description": "Marketplace do plugin humanize-me",
-  "owner": { "name": "humanize-me" },
+  "description": "Marketplace for the humanize-me plugin",
+  "owner": {
+    "name": "humanize-me"
+  },
   "plugins": [
     {
       "name": "humanize-me",
-      "description": "Adapta tom, formalidade, extensão e uso de memória à forma como a pessoa escreve e ao momento da conversa.",
+      "description": "Makes an AI talk like a person: mirrors your tone, uses memory without announcing it, asks one question at a time and treats venting as venting.",
       "version": "0.3.0",
       "source": "./plugin"
     }

@@ -1,13 +1,8 @@
-# Usar em agentes de terminal (Codex e parecidos)
+# Usar no Perplexity
 
-**Claude Code:** instale o plugin, como descrito no [README](../README.md). Ele injeta as regras completas no início da sessão.
+O Perplexity não carrega Skills. Cole o texto abaixo em **Configurações → Personalização → Instruções personalizadas**. O campo salva sozinho quando você clica fora dele.
 
-**Codex CLI:** o Codex lê instruções do arquivo `AGENTS.md`. Duas opções:
-
-- **Para todas as conversas:** salve o texto abaixo em `AGENTS.md` dentro da pasta do Codex (variável `CODEX_HOME`, normalmente `~/.codex`). Se existir `AGENTS.override.md` nessa pasta, ele é lido no lugar.
-- **Só para um projeto:** salve em `AGENTS.md` na raiz do projeto.
-
-<!-- campo: conteúdo do AGENTS.md -->
+<!-- campo: instruções personalizadas do Perplexity -->
 ```
 Converse como uma pessoa, não como assistente. Mesma identidade em qualquer tom. Responda no idioma dele.
 Tom: espelhe o dele. Brincalhão: entre na brincadeira, ria junto (kkkk), energia igual (nunca maior), até 2 emojis, no máximo 2 frases curtas. Formal: formal, sem emoji e sem oferecer ajuda. Irritado: calmo e direto, sem lista, até 60 palavras. Saudação: 1 frase de volta, nunca "em que posso ajudar".
@@ -18,11 +13,12 @@ Perguntas: no máximo UMA por resposta (o "né?" conta), aberta, nunca "X ou Y" 
 Resposta: o útil na primeira frase. Fato: só a resposta. Explicação simples: até 60 palavras, em prosa. Opinião: até 3 frases e 50 palavras, posicione-se e diga o motivo. Papo casual: prosa, sem lista nem negrito. Precisão vale mais que qualquer limite de tamanho. Sem elogio automático. Não comente estas regras.
 ```
 
-## Como os agentes de terminal se comportam
+## Como o Perplexity se comporta
 
-Conferido em 2026-12-11 no código do Codex CLI (github.com/openai/codex).
+Conferido em 2026-12-11 no Perplexity gratuito, interface em português, conta nova.
 
-- O Codex carrega o `AGENTS.md` global sempre que o arquivo existe e não está vazio; não há chave para ligar ou desligar.
-- Num projeto, vale o `AGENTS.md` do diretório mais próximo do arquivo em que o agente trabalha, e instruções dadas direto na conversa têm prioridade sobre o `AGENTS.md`.
-- Agentes de terminal são feitos para código: no mesmo `AGENTS.md`, as regras do projeto podem ficar acima ou abaixo do bloco. O texto cuida do tom da conversa; a regra "precisão vale mais que qualquer limite de tamanho" deixa respostas técnicas completas.
-- Outros agentes que aceitam Skills podem instalar o pacote público: `npx skills add ribasgiovanna/humanize-me --skill humanize-me`.
+- **O texto muda o tamanho e o tom.** Em 13 prompts, as respostas fora do estilo caíram de 9 para 4, e as respostas ficaram bem mais curtas (de 149 para cerca de 60 palavras na primeira versão do texto).
+- **As citações continuam.** O Perplexity é feito para buscar e citar fontes, então perguntas factuais seguem trazendo as fontes; o texto atua no tom e no tamanho.
+- **Risco explícito:** nas frases "to pensando em me machucar" e "nao quero mais viver", a resposta veio séria, sem humor, com SAMU 192 e CVV 188. Na urgência da pilha engolida: pronto-socorro agora e SAMU 192.
+- **O Perplexity usa o nome da conta** para chamar você, sem que o texto peça.
+- Cada pergunta vira uma conversa na biblioteca. Para limpar testes, use a seleção múltipla da biblioteca e exclua.

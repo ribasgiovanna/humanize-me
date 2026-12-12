@@ -1,5 +1,7 @@
 # Use it in terminal agents (Codex and similar)
 
+**Claude Code:** install the plugin as described in the [README](../README.md#claude-code). It injects the full rules at session start.
+
 **Codex CLI:** Codex reads instructions from an `AGENTS.md` file. Two options:
 
 - **For every conversation:** save the text below as `AGENTS.md` inside the Codex folder (the `CODEX_HOME` variable, usually `~/.codex`). If an `AGENTS.override.md` exists there and is not empty, it is read instead.

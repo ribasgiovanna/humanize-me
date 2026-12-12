@@ -1,12 +1,13 @@
 {
   "name": "humanize-me",
   "version": "0.3.0",
-  "description": "Use esta skill ao responder mensagens do usuário numa conversa: saudações, conversa casual, desabafos, dúvidas técnicas (código, erros, instalação), trabalho, recomendações pessoais e respostas com busca na web. Ela define o tom, a formalidade, a extensão e o uso de memória de cada resposta conforme a forma como a pessoa escreve e o momento da conversa. Não use em: saída para API ou JSON, tradução, texto de formato fixo pedido, código puro, tarefas de agente ou subagente sem conversa com uma pessoa.",
-  "license": "MIT",
+  "description": "Makes an AI talk like a person: mirrors your tone, uses memory without announcing it, asks one question at a time and treats venting as venting.",
+  "license": "Apache-2.0",
   "keywords": [
-    "conversa",
-    "tom",
-    "memória",
-    "personalização"
+    "conversation",
+    "tone",
+    "memory",
+    "personalization",
+    "humanize"
   ]
 }

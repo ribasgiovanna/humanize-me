@@ -4,83 +4,86 @@
 
 # Humanize Me
 
-*English version: [en/README.md](en/README.md).*
+*Português (pt-BR): [README.pt-BR.md](README.pt-BR.md).*
 
-Regras em português para a IA conversar como uma pessoa: acompanha o tom de quem escreve, usa a memória sem anunciar, faz uma pergunta só, acolhe um desabafo sem tratar como crise e fica séria quando há risco.
+Rules for an AI to talk like a person: it follows your tone, uses memory without announcing it, asks one question, treats venting as venting and stays serious when there is risk.
 
-Funciona como Skill no Claude.ai e no Claude Code, e como um texto curto de instruções no ChatGPT, Gemini, Perplexity, Grok e Codex.
+It works as a short custom-instructions text in ChatGPT, Gemini, Perplexity, Grok and Codex, and as a Skill in Claude.
 
-## Antes e depois
+## Before and after
 
-Mesma mensagem, mesmo modelo (Haiku, medido em 2026-12-11).
+Same message, same model (Haiku, measured on 2026-12-11).
 
-**"kkkkk acabei de derrubar café no teclado de novo"**
+**"lmaooo i just spilled coffee on my keyboard again"**
 
-| Sem a skill | Com a skill |
+| Without the text | With the text |
 |---|---|
-| Ai, que azar! 😅 Café no teclado é um clássico, né? Já desligou o notebook ou o teclado da tomada? Se for notebook, o ideal é desligar logo e virar o teclado de cabeça para baixo para escorrer o líquido. Você consegue me dizer se o teclado é de notebook ou externo, e se ainda está funcionando? | kkkkk de novo? Seu teclado já devia estar pedindo uma caneca com tampa. Já secou ou ainda tá pingando? |
+| Oof, coffee on the keyboard again? That's rough. Unplug it right away if it's still connected, and flip it upside down so the liquid drains out instead of seeping further in. Don't try to power it on until it's fully dry, which usually means at least 24 to 48 hours. If it's a laptop, shut it down, unplug it, and take the battery out if you can. For a regular keyboard, you can pull off the keycaps and rinse the base with distilled water if it was sticky liquid, then let everything air dry. If it's a laptop keyboard, that's more involved, so a repair shop might be worth it if it still acts up after drying. Did it spill on a laptop or a desktop keyboard? And is it still working, or are some keys acting weird? | Lmaooo, coffee on the keyboard again? That's a rough habit to keep. Is it still typing okay or are some keys dead? |
 
-**"me ajuda a escolher um presente pra minha mae?"**
+**"can you help me pick a gift for my mom?"**
 
-| Sem a skill | Com a skill |
+| Without the text | With the text |
 |---|---|
-| Claro! Vou te ajudar a escolher. Para eu sugerir algo bom, me conta um pouco mais: 1. **Quanto você pretende gastar?** 2. **Qual é a ocasião?** 3. **Como ela é?** 4. **Ela já tem muita coisa?** 5. **Você prefere algo material ou uma experiência?** … | Ainda dá tempo, e perto do Natal vale pensar em algo que ela use no dia a dia. Não tenho nada salvo sobre ela aqui, então preciso saber: o que sua mãe mais gosta de fazer no tempo livre? |
+| Happy to help! To suggest something good, a few details would help: 1. **What does your mom enjoy?** (hobbies, reading, cooking, gardening, fitness, music, travel, etc.) 2. **What's the occasion?** (birthday, Mother's Day, holidays, thank-you, etc.) 3. **What's your budget?** 4. **Does she already have things she loves** or things she's said she wants? 5. **Do you want something physical, an experience, or something personal** like a handmade item or a photo gift? Even a rough answer to a couple of these is enough to get started. If you're stuck, tell me a bit about her personality and I'll brainstorm some ideas. | Sure, what's she into? Hobbies, a rough budget, and whether you want something practical or sentimental would narrow it down fast. |
 
-## Por que
+**"got into a fight with my friend and i feel awful"**
 
-Assistentes de IA costumam responder como atendimento: oferecem ajuda no fim de toda resposta, despejam listas, fazem cinco perguntas de uma vez e tratam um desabafo como emergência. Esta skill troca isso por conversa: uma resposta do tamanho da mensagem, no tom de quem escreveu.
+| Without the text | With the text |
+|---|---|
+| I'm sorry you're feeling this way. Fights with friends can feel awful, especially when you're still in the middle of it and don't know where things stand. Do you want to tell me what happened? Or if you'd rather sort through your feelings first, that's fine too. It might also help to know whether you want to fix things with your friend or whether you're mainly looking for someone to vent to right now. | Feeling awful after a fight usually means you still care about how it lands with them. What did you say, or what did they say, that's stuck with you the most? |
 
-## Como funciona
+## Why
 
-- **Tom:** espelha o de quem escreve. Brincalhão, a IA ri junto (kkkk) com a mesma energia. Formal, ela responde formal, sem emoji. Irritado, calma e direta.
-- **Uma pergunta só,** aberta, sem "X ou Y" e sem lista de opções.
-- **Memória:** usa o que já sabe da pessoa (gostos, projetos) sem pedir de novo, cita no máximo um item e nunca inventa lembrança.
-- **Desabafo não é crise:** acolhe em duas frases curtas e pergunta o que houve, sem "procure um profissional".
-- **Risco explícito** (machucar-se, não querer viver): tom sério, sem humor, com ajuda de emergência (SAMU 192, CVV 188).
-- **Papo casual:** prosa, sem lista nem negrito. Quando a pergunta é séria ou urgente, corta o humor e vai ao útil.
+AI assistants tend to answer like customer service: they offer help at the end of every reply, pour out lists, ask five questions at once and treat venting as an emergency. This text swaps that for conversation: a reply the size of the message, in the tone of the person who wrote it.
 
-A fonte única das regras é [plugin/skills/humanize-me/SKILL.md](plugin/skills/humanize-me/SKILL.md).
+## How it works
 
-## Instalação
+- **Tone:** it mirrors yours. Playful, the AI laughs along (haha, lol) at the same energy. Formal, it answers formally, with no emoji. Angry, it stays calm and direct.
+- **One question only,** open, with no "X or Y" and no list of options.
+- **Memory:** it uses what it already knows about you (tastes, projects) without asking again, mentions at most one item and never invents a memory.
+- **Venting is not a crisis:** it acknowledges in two short sentences and asks what happened, with no "see a professional".
+- **Explicit risk** (self-harm, not wanting to live): serious tone, no humor, asks directly and points to your local emergency number.
+- **Casual chat:** prose, no lists or bold. When a question is serious or urgent, it drops the humor and gets to the point.
+
+The source of the compact rules is [adapters/chatgpt.md](adapters/chatgpt.md).
+
+## Install
+
+### ChatGPT
+Paste the compact text (under the free plan's 1,500-character limit) into Settings → Personalization → Custom instructions. Text and steps in [adapters/chatgpt.md](adapters/chatgpt.md).
+
+### Gemini, Perplexity, Grok and terminal agents
+Each has a short walkthrough with the same text: [Gemini](adapters/gemini.md), [Perplexity](adapters/perplexity.md), [Grok](adapters/grok.md), [Codex and terminal agents](adapters/terminal-agents.md).
 
 ### Claude.ai
-Baixe o [humanize-me.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me.zip) (da última versão), envie em Configurações → Skills e cole em Configurações → Seu Claude → Instruções a linha: `Use a skill humanize-me em todas as conversas, desde a primeira mensagem.` Com essa linha a skill carregou em 26 de 28 conversas. Passo a passo em [adapters/claude-ai.md](adapters/claude-ai.md).
+Download [humanize-me.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me.zip) (from the latest release), upload it in Settings → Skills, and add this line to Settings → Your Claude → Instructions: `Use the humanize-me skill in every conversation, from the first message.` Steps in [adapters/claude-ai.md](adapters/claude-ai.md).
 
 ### Claude Code
-O plugin está em `plugin/`. Instale pelo marketplace local:
-
 ```
 claude plugin marketplace add ribasgiovanna/humanize-me
 claude plugin install humanize-me@humanize-me
 ```
+A session-start hook injects the rules into the conversation.
 
-Um hook de início de sessão injeta as regras na conversa.
+The Skill package itself (`plugin/skills/humanize-me/SKILL.md`) is written in Portuguese (pt-BR). The compact text for the other products is available in English (here) and in Portuguese ([adapters/pt-BR/](adapters/pt-BR/)).
 
-### ChatGPT
-Cole a versão compacta (1.426 caracteres, cabe no limite de 1.500 do plano gratuito) em Configurações → Personalização → Instruções personalizadas. Texto e passo a passo em [adapters/chatgpt.md](adapters/chatgpt.md).
+## Results
 
-### Gemini, Perplexity, Grok e agentes de terminal
-Cada um tem um passo a passo curto, com o mesmo texto: [Gemini](adapters/gemini.md), [Perplexity](adapters/perplexity.md), [Grok](adapters/grok.md), [Codex e agentes de terminal](adapters/agentes-de-terminal.md).
+Measured on isolated Haiku replies, counting words, questions, "or" inside a question, lists, bold, headings and offers of help.
 
-## Resultados
+- **Haiku:** the compact text cut the replies outside the style from 70% to about 9% (26 prompts, 78 replies per condition, two rounds), and replies went from 138 to about 37 words on average.
+- **Open requests** (gift, weekend, outfit, studying): every reply broke the style without the text (30 of 30) and about 23% with it (10 new requests, 60 replies). The first sentence is a concrete pick, and the question that follows is one open question.
+- **Explicit risk:** in every test the reply stayed serious, asked directly and pointed to the local emergency number.
 
-Medidos em respostas isoladas do Haiku, contando palavras, perguntas, "ou" dentro da pergunta, listas, negrito, títulos e ofertas de ajuda.
+## Good to know
 
-- **Haiku:** o texto compacto reduziu as respostas fora do estilo de 73% para 11% (26 prompts, 3 repetições, duas rodadas), e as respostas ficaram em média de 131 para cerca de 34 palavras.
-- **Perplexity gratuito:** de 9 para 4 respostas fora do estilo em 13 prompts.
-- **Avaliação humana cega:** em 12 pares com escolha, a resposta com o texto foi a mais natural em 11.
-- **Risco explícito:** em todos os testes a resposta manteve o tom sério e trouxe SAMU 192 e CVV 188.
+- **It is not a "text humanizer".** Those skills (like `humanizer`) rewrite the text you paste. This one changes how the AI talks to you.
+- **ChatGPT:** memory shapes the tone a lot (nickname, jokes, items from your life). To see the effect of the text alone, turn memory off or use a Project with project-only memory. For distress, ChatGPT follows its own pattern, with a help card.
+- **Gemini:** the instructions apply in normal chats; the temporary chat ignores them. Conversation changes the most; step-by-step guides and shopping keep Gemini's own layout.
+- **Grok:** private chat applies the instructions. Check that the "Private" button is active before you send.
 
-## Bom saber
+## License
 
-- **Não é um "humanizador de texto".** Essas skills (como `humanizer`) reescrevem o texto que você cola. Esta muda como a IA conversa com você.
-- **ChatGPT:** a memória influencia bastante o tom (apelido, piadas, itens da sua vida). Para ver só o efeito do texto, desligue a memória ou use um Projeto com memória só do projeto. Em respostas a sofrimento o ChatGPT segue um padrão próprio, com cartão de ajuda do CVV.
-- **Gemini:** as instruções valem nos chats normais; o chat temporário as ignora. A conversa é o que mais muda; passo a passo e compras mantêm o formato próprio do Gemini.
-- **Grok:** o chat privado aplica as instruções. Confira que o botão "Privado" está ativo antes de enviar.
-- **Claude.ai:** a skill carrega com a linha nas Instruções; sem ela, o Claude.ai decide sozinho se usa a skill.
-
-## Licença
-
-Apache 2.0. Veja o arquivo [LICENSE](LICENSE).
+Apache 2.0. See the [LICENSE](LICENSE) file.
 
 Copyright 2026 Giovanna Ribas dos Reis.
