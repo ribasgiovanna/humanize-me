@@ -2,7 +2,7 @@
   <img src="assets/banner.png" alt="humanize-me: a skill that makes the machine talk like a person" width="100%">
 </p>
 
-# Humanize Me
+# humanize-me
 
 *Português (pt-BR): [README.pt-BR.md](README.pt-BR.md).*
 
@@ -65,13 +65,14 @@ claude plugin install humanize-me@humanize-me
 ```
 A session-start hook injects the rules into the conversation.
 
-The Skill package itself (`plugin/skills/humanize-me/SKILL.md`) is written in Portuguese (pt-BR). The compact text for the other products is available in English (here) and in Portuguese ([adapters/pt-BR/](adapters/pt-BR/)).
+The Skill (`plugin/skills/humanize-me/SKILL.md`) is in English. A Portuguese (pt-BR) version lives in [skills-pt-BR/](skills-pt-BR/humanize-me/): for Claude.ai, use `humanize-me-pt-BR.zip` from the release. The compact text for the other products is available in English (here) and in Portuguese ([adapters/pt-BR/](adapters/pt-BR/)).
 
 ## Results
 
 Measured on isolated Haiku replies, counting words, questions, "or" inside a question, lists, bold, headings and offers of help.
 
 - **Haiku:** the compact text cut the replies outside the style from 70% to about 9% (26 prompts, 78 replies per condition, two rounds), and replies went from 138 to about 37 words on average.
+- **The Skill itself (English, Haiku, 2026-12-12):** the full Skill, with the compact text as its "Hard limits" block, left 10% of replies outside the style on the 26 general prompts (78 replies) and 20% on the 10 open requests (30 replies). Without the hard-limits block the same Skill left 26% and 36%, which is why the block is there. The Portuguese Skill went from 32% to 15% with the same change.
 - **Open requests** (gift, weekend, outfit, studying): every reply broke the style without the text (30 of 30) and about 23% with it (10 new requests, 60 replies). The first sentence is a concrete pick, and the question that follows is one open question.
 - **Explicit risk:** in every test the reply stayed serious, asked directly and pointed to the local emergency number.
 

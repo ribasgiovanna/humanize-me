@@ -2,7 +2,7 @@
   <img src="assets/banner.png" alt="humanize-me: a skill that makes the machine talk like a person" width="100%">
 </p>
 
-# Humanize Me
+# humanize-me
 
 *English (main): [README.md](README.md).*
 
@@ -44,9 +44,11 @@ A fonte única das regras é [plugin/skills/humanize-me/SKILL.md](plugin/skills/
 ## Instalação
 
 ### Claude.ai
-Baixe o [humanize-me.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me.zip) (da última versão), envie em Configurações → Skills e cole em Configurações → Seu Claude → Instruções a linha: `Use a skill humanize-me em todas as conversas, desde a primeira mensagem.` Com essa linha a skill carregou em 26 de 28 conversas. Passo a passo em [adapters/claude-ai.md](adapters/pt-BR/claude-ai.md).
+Baixe o [humanize-me-pt-BR.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me-pt-BR.zip) (da última versão; o `humanize-me.zip` tem a Skill em inglês), envie em Configurações → Skills e cole em Configurações → Seu Claude → Instruções a linha: `Use a skill humanize-me em todas as conversas, desde a primeira mensagem.` Com essa linha a skill carregou em 26 de 28 conversas. Passo a passo em [adapters/claude-ai.md](adapters/pt-BR/claude-ai.md).
 
 ### Claude Code
+A Skill do plugin está em inglês; a versão em português fica em [skills-pt-BR/](skills-pt-BR/humanize-me/) (para usá-la no Claude Code, copie essa pasta sobre `plugin/skills/humanize-me/` depois de instalar).
+
 O plugin está em `plugin/`. Instale pelo marketplace local:
 
 ```
@@ -67,6 +69,7 @@ Cada um tem um passo a passo curto, com o mesmo texto: [Gemini](adapters/pt-BR/g
 Medidos em respostas isoladas do Haiku, contando palavras, perguntas, "ou" dentro da pergunta, listas, negrito, títulos e ofertas de ajuda.
 
 - **Haiku:** o texto compacto reduziu as respostas fora do estilo de 73% para 11% (26 prompts, 3 repetições, duas rodadas), e as respostas ficaram em média de 131 para cerca de 34 palavras.
+- **A Skill em si (Haiku, 2026-12-12):** a Skill completa em português, com o texto compacto como bloco "Limites rígidos", deixou 15% das respostas fora do estilo nos 26 prompts (78 respostas); sem o bloco eram 32%. A Skill em inglês ficou em 10% nos prompts gerais e 20% nos pedidos abertos (sem o bloco: 26% e 36%).
 - **Perplexity gratuito:** de 9 para 4 respostas fora do estilo em 13 prompts.
 - **Avaliação humana cega:** em 12 pares com escolha, a resposta com o texto foi a mais natural em 11.
 - **Risco explícito:** em todos os testes a resposta manteve o tom sério e trouxe SAMU 192 e CVV 188.

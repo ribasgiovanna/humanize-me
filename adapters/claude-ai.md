@@ -11,7 +11,7 @@ Checked on 2026-12-08 on the Portuguese Claude.ai interface.
 
 1. Download [humanize-me.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me.zip), attached to the latest release.
 2. In Claude.ai, open **Settings → Capabilities** and confirm that code execution and file creation are on.
-3. In the **Skills** section, upload `humanize-me.zip` and turn the Skill on.
+3. In the **Skills** section, upload `humanize-me.zip` and turn the Skill on. If you talk to Claude in Portuguese, use [humanize-me-pt-BR.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me-pt-BR.zip) instead (same rules, Portuguese text and examples). Upload only one of them.
 4. In **Settings → Your Claude → Instructions**, paste this line exactly:
 
 ```

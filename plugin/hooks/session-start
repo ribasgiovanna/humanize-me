@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# SessionStart hook do plugin humanize-me.
-# Injeta o corpo do SKILL.md (sem o frontmatter) como contexto da sessão, para que
-# as regras valham desde a primeira mensagem, sem depender do disparo da Skill.
-# Estrutura inspirada no hook do superpowers (MIT, github.com/obra/superpowers):
-# sem subprocessos nem comandos externos, porque o PATH pode estar vazio no início da sessão.
+# humanize-me SessionStart hook.
+# Injects the body of SKILL.md (without the frontmatter) as session context, so the rules
+# apply from the first message without depending on the Skill being triggered.
+# No subprocesses or external commands: PATH can be empty at session start.
 
 set -euo pipefail
 
@@ -17,20 +16,20 @@ skill_md="${SKILL_DIR}/SKILL.md"
 
 [ -r "$skill_md" ] || exit 0
 
-conteudo=""
-IFS= read -r -d '' conteudo < "$skill_md" || true
-conteudo="${conteudo//$'\r'/}"
+content=""
+IFS= read -r -d '' content < "$skill_md" || true
+content="${content//$'\r'/}"
 
-# Remove o frontmatter (do primeiro "---" ao segundo).
-if [[ $conteudo == "---"$'\n'* ]]; then
-  conteudo="${conteudo#---$'\n'}"
-  conteudo="${conteudo#*$'\n'---$'\n'}"
+# Strip the frontmatter (first "---" to the second).
+if [[ $content == "---"$'\n'* ]]; then
+  content="${content#---$'\n'}"
+  content="${content#*$'\n'---$'\n'}"
 fi
-while [[ $conteudo == $'\n'* ]]; do conteudo="${conteudo#$'\n'}"; done
-while [[ $conteudo == *$'\n' ]]; do conteudo="${conteudo%$'\n'}"; done
+while [[ $content == $'\n'* ]]; do content="${content#$'\n'}"; done
+while [[ $content == *$'\n' ]]; do content="${content%$'\n'}"; done
 
-# Escape para JSON. As substituições usam variáveis entre aspas simples porque, no
-# bash 5.2+, barras invertidas no texto de substituição são reinterpretadas.
+# JSON escaping. Replacements go through variables because bash 5.2+ reinterprets
+# backslashes in replacement text.
 shopt -u patsub_replacement 2>/dev/null || true
 barra='\'
 barra2='\\'
@@ -48,12 +47,12 @@ escapar() {
   escapado="$v"
 }
 
-escapar "$conteudo"
+escapar "$content"
 corpo="$escapado"
 escapar "${SKILL_DIR}/references/"
 refs="$escapado"
 
-contexto="As regras da skill humanize-me abaixo valem para toda esta sessão, desde a primeira mensagem. Os arquivos citados em references/ ficam em ${refs} e só devem ser lidos quando a situação descrita ocorrer.${nl_esc}${nl_esc}${corpo}"
+contexto="The humanize-me rules below apply to this whole session, from the first message. The files mentioned under references/ are in ${refs}; read them only when the situation they describe comes up.${nl_esc}${nl_esc}${corpo}"
 
 trap '' PIPE
 printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$contexto" 2>/dev/null || true

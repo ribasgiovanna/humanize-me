@@ -9,7 +9,7 @@ Conferido em 2026-12-08 na interface do Claude.ai em português.
 
 ## Passo a passo
 
-1. Baixe o pacote [humanize-me.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me.zip), anexado à última versão em Releases.
+1. Baixe o pacote [humanize-me.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me.zip), anexado à última versão em Releases. Para conversar em português, use o [humanize-me-pt-BR.zip](https://github.com/ribasgiovanna/humanize-me/releases/latest/download/humanize-me-pt-BR.zip) (mesmas regras, com texto e exemplos em português). O `humanize-me.zip` tem a Skill em inglês. Envie só um dos dois.
 2. No Claude.ai, abra **Configurações → Recursos** e confirme que a execução de código e criação de arquivos está ativada.
 3. Na seção **Skills**, envie `humanize-me.zip` e ative a Skill.
 4. Em **Configurações → Seu Claude → Instruções**, cole a linha abaixo, exatamente assim:

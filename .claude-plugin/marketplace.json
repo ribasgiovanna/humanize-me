@@ -2,13 +2,13 @@
   "name": "humanize-me",
   "description": "Marketplace for the humanize-me plugin",
   "owner": {
-    "name": "humanize-me"
+    "name": "Giovanna Ribas dos Reis"
   },
   "plugins": [
     {
       "name": "humanize-me",
       "description": "Makes an AI talk like a person: mirrors your tone, uses memory without announcing it, asks one question at a time and treats venting as venting.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": "./plugin"
     }
   ]
